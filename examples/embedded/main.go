@@ -29,6 +29,6 @@ func main() {
 	if sess.ClientSecret == nil {
 		log.Fatal("missing client_secret")
 	}
-	// Pass client_secret + publishable key to @yovo/checkout-js in the browser.
+	// Pass client_secret + publishable key to @yovopayments/checkout in the browser.
 	fmt.Println(*sess.ClientSecret)
 }
