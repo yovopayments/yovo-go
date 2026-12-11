@@ -57,12 +57,8 @@ func (p *ListParams) appendListQuery(values url.Values) {
 	if p == nil {
 		return
 	}
-	if p.Limit != nil {
-		values.Set("limit", strconv.FormatInt(*p.Limit, 10))
-	}
-	if p.StartingAfter != nil {
-		values.Set("starting_after", *p.StartingAfter)
-	}
+	setQueryInt64(values, "limit", p.Limit)
+	setQueryString(values, "starting_after", p.StartingAfter)
 }
 
 func setQueryString(values url.Values, key string, v *string) {
