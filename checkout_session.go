@@ -39,6 +39,7 @@ type CheckoutSession struct {
 	Mode                CheckoutMode          `json:"mode"`
 	UIMode              UIMode                `json:"ui_mode"`
 	URL                 *string               `json:"url"`
+	Locale              *string               `json:"locale"`
 	ClientSecret        *string               `json:"client_secret"`
 	Status              CheckoutSessionStatus `json:"status"`
 	PaymentStatus       PaymentStatusClock    `json:"payment_status"`
@@ -83,6 +84,7 @@ type CheckoutSessionCreateParams struct {
 	LineItems           []LineItemParams `json:"line_items,omitempty"`
 	Customer            *string          `json:"customer,omitempty"`
 	CustomerEmail       *string          `json:"customer_email,omitempty"`
+	Locale              *string          `json:"locale,omitempty"`
 	SuccessURL          *string          `json:"success_url,omitempty"`
 	ReturnURL           *string          `json:"return_url,omitempty"`
 	CancelURL           *string          `json:"cancel_url,omitempty"`
