@@ -32,6 +32,18 @@ const (
 	PaymentStatusPaid       PaymentStatusClock = "paid"
 )
 
+// BillingAddress is an optional billing-address prefill on a checkout session.
+// All fields are optional; inputs remain visible and editable by the shopper.
+// For US and CA, StateOrProvince should be a 2-letter ISO 3166-2 code (e.g. "CA", "NY", "ON").
+type BillingAddress struct {
+	Country           *string `json:"country,omitempty"`
+	Street            *string `json:"street,omitempty"`
+	HouseNumberOrName *string `json:"house_number_or_name,omitempty"`
+	PostalCode        *string `json:"postal_code,omitempty"`
+	City              *string `json:"city,omitempty"`
+	StateOrProvince   *string `json:"state_or_province,omitempty"`
+}
+
 // CheckoutSession is a checkout.session object.
 type CheckoutSession struct {
 	ID                  string                `json:"id"`
@@ -44,6 +56,7 @@ type CheckoutSession struct {
 	Status              CheckoutSessionStatus `json:"status"`
 	PaymentStatus       PaymentStatusClock    `json:"payment_status"`
 	Customer            *string               `json:"customer"`
+	BillingAddress      *BillingAddress       `json:"billing_address"`
 	Payment             *string               `json:"payment"`
 	Subscription        *string               `json:"subscription"`
 	Product             *string               `json:"product"`
@@ -84,6 +97,7 @@ type CheckoutSessionCreateParams struct {
 	LineItems           []LineItemParams `json:"line_items,omitempty"`
 	Customer            *string          `json:"customer,omitempty"`
 	CustomerEmail       *string          `json:"customer_email,omitempty"`
+	BillingAddress      *BillingAddress  `json:"billing_address,omitempty"`
 	Locale              *string          `json:"locale,omitempty"`
 	SuccessURL          *string          `json:"success_url,omitempty"`
 	ReturnURL           *string          `json:"return_url,omitempty"`
