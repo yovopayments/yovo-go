@@ -1,0 +1,13 @@
+---
+description: Require local check:push before git push or opening a PR
+alwaysApply: true
+---
+
+# Pre-push / pre-PR checks
+
+Before `git push` or opening/updating a PR:
+
+1. Run `bash scripts/check-push.sh` from the repo root (`go vet` + `go test`).
+2. Enable the hook once per clone: `git config core.hooksPath .githooks`
+3. If checks fail: fix locally and re-run until green. Do **not** push red.
+4. Do **not** use `git push --no-verify` unless the user explicitly asks.
